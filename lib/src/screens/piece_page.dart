@@ -56,11 +56,11 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
     final title = _title.text.trim();
     final bookId = _bookId;
     if (title.isEmpty) {
-      setState(() => _error = 'Name the frame.');
+      setState(() => _error = 'Name the part.');
       return;
     }
     if (bookId == null) {
-      setState(() => _error = 'Add a super before hanging a frame.');
+      setState(() => _error = 'Add a rack before logging a part.');
       return;
     }
     final existing = widget.piece;
@@ -104,17 +104,17 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                 icon: Icon(Icons.arrow_back, color: type.ink),
               ),
             ),
-            Text(editing ? 'The frame' : 'Hang a frame', style: type.display(34)),
+            Text(editing ? 'The part' : 'Log a part', style: type.display(34)),
             const SectionLabel('TITLE'),
-            HallField(controller: _title, hint: 'Name the frame'),
-            const SectionLabel('CELLS'),
-            HallField(controller: _composer, hint: 'Cells or brood'),
-            const SectionLabel('DEPTH'),
-            HallField(controller: _movement, hint: 'Depth, width, or count'),
-            const SectionLabel('WHICH SUPER'),
+            HallField(controller: _title, hint: 'Name the part'),
+            const SectionLabel('SPEC'),
+            HallField(controller: _composer, hint: 'Spec or brand'),
+            const SectionLabel('SIZE'),
+            HallField(controller: _movement, hint: 'Size, width, or count'),
+            const SectionLabel('WHICH RACK'),
             if (books.isEmpty)
               ScriptLink(
-                '+ new super',
+                '+ new rack',
                 onTap: () async {
                   await Navigator.push(
                     context,
@@ -136,7 +136,7 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                 ),
             const SectionLabel('THIS WEEK'),
             ChoiceRow(
-              label: 'On this week’s check',
+              label: 'On this week’s ride',
               selected: _programme,
               onTap: () => setState(() => _programme = !_programme),
             ),
@@ -146,11 +146,11 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
               onTap: () => setState(() => _starred = !_starred),
             ),
             ChoiceRow(
-              label: 'In the flow',
+              label: 'In the ride',
               selected: _cue,
               onTap: () => setState(() => _cue = !_cue),
             ),
-            const SectionLabel('COMB'),
+            const SectionLabel('WEAR'),
             for (final mark in PartMark.values)
               ChoiceRow(
                 label: mark.label,
@@ -160,14 +160,14 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
             Padding(
               padding: const EdgeInsets.only(top: 6, bottom: 8),
               child: Text(
-                'Mark a frame Open when the cells are uncapped — cap them before Saturday.',
+                'Mark a part Worn when the tread is gone — replace it before Saturday.',
                 style: type.italic(18),
               ),
             ),
             const SectionLabel('A NOTE'),
             HallField(
               controller: _note,
-              hint: 'Where it sits in the hive',
+              hint: 'Where it sits in the shop',
               minLines: 2,
               maxLines: 4,
             ),
@@ -175,15 +175,15 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
               const SizedBox(height: 8),
               Text(_error!, style: type.body(14, color: type.wine)),
             ],
-            CenterAction(editing ? 'save the frame >' : 'save this frame >', onTap: _save),
+            CenterAction(editing ? 'save the part >' : 'save this part >', onTap: _save),
             if (editing)
               Center(
                 child: TextButton(
                   onPressed: () async {
                     final ok = await confirmHall(
                       context,
-                      title: 'Remove this frame',
-                      message: 'This frame leaves the super, this week’s check, and the flow.',
+                      title: 'Remove this part',
+                      message: 'This part leaves the rack, this week’s ride, and the queue.',
                       confirm: 'Remove',
                     );
                     if (!ok || !context.mounted) return;
@@ -191,7 +191,7 @@ class _PieceEditorState extends ConsumerState<PieceEditor> {
                     Navigator.pop(context);
                   },
                   child: Text(
-                    'remove this frame',
+                    'remove this part',
                     style: type.body(15, color: type.muted),
                   ),
                 ),

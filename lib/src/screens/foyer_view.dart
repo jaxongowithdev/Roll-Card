@@ -21,22 +21,22 @@ class FoyerView extends ConsumerWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(22, top + 18, 22, 36),
       children: [
-        Text('Gate', style: type.display(34)),
+        Text('Shed', style: type.display(34)),
         const SizedBox(height: 22),
-        Text('Hive Card', style: type.italic(34)),
+        Text('Spoke Card', style: type.italic(34)),
         const SizedBox(height: 10),
         Text(
-          'A private hive log. Nothing leaves this phone.',
+          'A private shop log. Nothing leaves this phone.',
           style: type.body(16),
         ),
         const SectionLabel('LIGHT'),
         ChoiceRow(
-          label: 'Day wax',
+          label: 'Day shop',
           selected: light == 'ivory',
           onTap: () => ref.read(hallProvider.notifier).setLight('ivory'),
         ),
         ChoiceRow(
-          label: 'Night hive',
+          label: 'Night shed',
           selected: light == 'concert',
           onTap: () => ref.read(hallProvider.notifier).setLight('concert'),
         ),
@@ -45,19 +45,19 @@ class FoyerView extends ConsumerWidget {
           selected: light == 'phone',
           onTap: () => ref.read(hallProvider.notifier).setLight('phone'),
         ),
-        const SectionLabel('YARD'),
+        const SectionLabel('BENCH'),
         _CatalogRow(
-          label: 'Export hive',
+          label: 'Export shop',
           trailing: 'JSON >',
           onTap: () => _export(context, ref),
         ),
         _CatalogRow(
-          label: 'Restore hive',
+          label: 'Restore shop',
           trailing: '< FILE',
           onTap: () => _restore(context, ref),
         ),
         const SectionLabel('ABOUT'),
-        Text('Version 1.0.0  ·  Offline hive log', style: type.body(16)),
+        Text('Version 1.0.0  ·  Offline shop log', style: type.body(16)),
         const SizedBox(height: 6),
         Text('No account. No tracking. Local only.', style: type.body(16)),
       ],
@@ -70,7 +70,7 @@ class FoyerView extends ConsumerWidget {
       await shareHallJson(json);
     } catch (_) {
       if (!context.mounted) return;
-      _note(context, 'Could not export the hive.');
+      _note(context, 'Could not export the shop.');
     }
   }
 
@@ -85,19 +85,19 @@ class FoyerView extends ConsumerWidget {
       if (bytes == null || !context.mounted) return;
       final ok = await confirmHall(
         context,
-        title: 'Restore hive',
-        message: 'This replaces every super and frame on this phone.',
+        title: 'Restore shop',
+        message: 'This replaces every rack and part on this phone.',
         confirm: 'Restore',
       );
       if (!ok || !context.mounted) return;
       ref.read(hallProvider.notifier).restoreCatalog(utf8.decode(bytes));
-      _note(context, 'The hive is restored.');
+      _note(context, 'The shop is restored.');
     } on FormatException {
       if (!context.mounted) return;
-      _note(context, 'That file is not a Hive Card log.');
+      _note(context, 'That file is not a Spoke Card log.');
     } catch (_) {
       if (!context.mounted) return;
-      _note(context, 'Could not restore the hive.');
+      _note(context, 'Could not restore the shop.');
     }
   }
 

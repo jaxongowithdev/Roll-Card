@@ -67,7 +67,7 @@ void main() {
       await frame();
     }
 
-    await tester.tap(find.text('Open the hive'));
+    await tester.tap(find.text('Open the shop'));
     await tester.pumpAndSettle();
 
     final notes = ProviderScope.containerOf(
@@ -75,32 +75,32 @@ void main() {
     ).read(hallProvider.notifier);
     notes.addBook(const PracticeBook(
       id: '1',
-      title: 'Deep super',
+      title: 'Chain rack',
       kind: BookKind.studio,
-      note: 'Willow',
+      note: 'Steel',
     ));
     notes.addBook(const PracticeBook(
       id: '2',
-      title: 'Medium super',
+      title: 'Brake rack',
       kind: BookKind.recital,
       note: 'Saturday',
     ));
     notes.addPiece(const ScorePiece(
       id: 'a',
       bookId: '1',
-      title: 'Brood frame',
-      composer: 'Queen right',
-      movement: '8 cells',
+      title: 'KMC chain',
+      composer: '11-speed',
+      movement: '116 links',
       onProgramme: true,
       starred: true,
       inCue: true,
     ));
     notes.addPiece(const ScorePiece(
       id: 'b',
-      bookId: '1',
-      title: 'Honey frame',
-      composer: 'Clover',
-      movement: 'full',
+      bookId: '2',
+      title: 'Front pad',
+      composer: 'Organic',
+      movement: '2 pcs',
       onProgramme: true,
       inCue: true,
       mark: PartMark.torn,
@@ -108,9 +108,9 @@ void main() {
     notes.addPiece(const ScorePiece(
       id: 'c',
       bookId: '2',
-      title: 'Pollen frame',
-      composer: 'Willow',
-      movement: 'half',
+      title: 'Rear pad',
+      composer: 'Sintered',
+      movement: '2 pcs',
       starred: true,
       mark: PartMark.restock,
     ));
@@ -119,17 +119,17 @@ void main() {
     for (var i = 0; i < 8; i++) {
       await frame();
     }
-    await tester.tap(find.text('SUPER'));
+    await tester.tap(find.text('RACK'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 6; i++) {
       await frame();
     }
-    await tester.tap(find.text('FLOW'));
+    await tester.tap(find.text('RIDE'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 6; i++) {
       await frame();
     }
-    await tester.tap(find.text('GATE'));
+    await tester.tap(find.text('SHED'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 8; i++) {
       await frame();

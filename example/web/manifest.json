@@ -1,11 +1,11 @@
 {
-    "name": "Hive Card",
-    "short_name": "Hive Card",
+    "name": "Spoke Card",
+    "short_name": "Spoke Card",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#FBF3D8",
-    "theme_color": "#3A2412",
-    "description": "A private offline hive log.",
+    "background_color": "#EEF1F4",
+    "theme_color": "#171A1E",
+    "description": "A private offline shop log.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

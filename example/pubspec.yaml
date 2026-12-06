@@ -1,5 +1,5 @@
 name: DoseTrack_example
-description: "Hive Card — a private offline hive log."
+description: "Spoke Card — a private offline shop log."
 publish_to: 'none'
 version: 1.0.0+1
 environment:

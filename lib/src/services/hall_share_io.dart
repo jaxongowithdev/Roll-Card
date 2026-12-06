@@ -5,16 +5,16 @@ import 'package:share_plus/share_plus.dart';
 
 Future<void> shareHallJson(String json) async {
   final dir = await getTemporaryDirectory();
-  final file = File('${dir.path}/hive-card.json');
+  final file = File('${dir.path}/spoke-card.json');
   await file.writeAsString(json);
   await Share.shareXFiles(
     [
       XFile(
         file.path,
         mimeType: 'application/json',
-        name: 'hive-card.json',
+        name: 'spoke-card.json',
       ),
     ],
-    subject: 'Hive Card',
+    subject: 'Spoke Card',
   );
 }

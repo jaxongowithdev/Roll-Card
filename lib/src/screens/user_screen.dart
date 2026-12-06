@@ -41,7 +41,7 @@ class UserScreen extends ConsumerWidget {
     };
 
     return MaterialApp(
-      title: 'Hive Card',
+      title: 'Spoke Card',
       debugShowCheckedModeBanner: false,
       theme: _theme(const HallType(false)),
       darkTheme: _theme(const HallType(true)),

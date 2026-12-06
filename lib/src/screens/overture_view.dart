@@ -32,20 +32,17 @@ class OvertureView extends ConsumerWidget {
                   ),
                 ),
                 const Spacer(flex: 4),
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: HallClef(height: 96),
-                ),
+                const Center(child: HallClef(height: 96)),
                 const SizedBox(height: 24),
                 Text(
-                  'Hive Card',
-                  textAlign: TextAlign.start,
+                  'Spoke Card',
+                  textAlign: TextAlign.center,
                   style: type.display(48, color: Colors.white),
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'An inspection log for the apiary. One super per hive body. Know which frame is still open before Saturday.',
-                  textAlign: TextAlign.start,
+                  'A shop log for the bike. One rack per part. Know which chain is still worn before Saturday.',
+                  textAlign: TextAlign.center,
                   style: type.body(17, color: HallPalette.blush),
                 ),
                 const Spacer(flex: 5),
@@ -54,15 +51,13 @@ class OvertureView extends ConsumerWidget {
                   child: FilledButton(
                     style: FilledButton.styleFrom(
                       backgroundColor: HallPalette.gold,
-                      foregroundColor: Colors.white,
+                      foregroundColor: HallPalette.ink,
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(28),
-                      ),
+                      shape: const RoundedRectangleBorder(),
                     ),
                     onPressed: () => ref.read(hallProvider.notifier).finishOverture(),
                     child: const Text(
-                      'Open the hive',
+                      'Open the shop',
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                     ),
                   ),

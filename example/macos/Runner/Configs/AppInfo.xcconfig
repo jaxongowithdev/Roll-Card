@@ -8,7 +8,7 @@
 PRODUCT_NAME = paint_calculator_example
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.hivecard.wax
+PRODUCT_BUNDLE_IDENTIFIER = com.spokecard.ride
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 com.edu.chess. All rights reserved.

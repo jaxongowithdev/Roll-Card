@@ -1,4 +1,4 @@
-package com.hivecard.wax
+package com.spokecard.ride
 
 import io.flutter.embedding.android.FlutterActivity
 
