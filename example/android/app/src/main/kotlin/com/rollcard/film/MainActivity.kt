@@ -1,4 +1,4 @@
-package com.spokecard.ride
+package com.rollcard.film
 
 import io.flutter.embedding.android.FlutterActivity
 

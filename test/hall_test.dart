@@ -12,25 +12,25 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: UserScreen()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Spoke Card'), findsOneWidget);
-    expect(find.text('Open the shop'), findsOneWidget);
+    expect(find.text('Roll Card'), findsOneWidget);
+    expect(find.text('Load a roll'), findsOneWidget);
     expect(find.text('SKIP'), findsOneWidget);
 
-    await tester.tap(find.text('Open the shop'));
+    await tester.tap(find.text('Load a roll'));
     await tester.pumpAndSettle();
 
-    expect(find.text('this week’s ride'), findsOneWidget);
-    expect(find.text('THE RACKS'), findsOneWidget);
-    expect(find.text('No parts on the rack yet.'), findsOneWidget);
-    expect(find.text('log a part >'), findsOneWidget);
-    expect(find.text('IN THE SHOP'), findsOneWidget);
+    expect(find.text('this week’s bath'), findsOneWidget);
+    expect(find.text('THE TINS'), findsOneWidget);
+    expect(find.text('No rolls in the tin yet.'), findsOneWidget);
+    expect(find.text('log a roll >'), findsOneWidget);
+    expect(find.text('IN THE TANK'), findsOneWidget);
     expect(find.textContaining('Saturday'), findsOneWidget);
 
-    await tester.tap(find.text('RACK'));
+    await tester.tap(find.text('TIN'));
     await tester.pumpAndSettle();
-    expect(find.text('No racks yet'), findsOneWidget);
+    expect(find.text('No tins yet'), findsOneWidget);
     expect(
-      find.text('Start a chain rack, a brake rack, or a wheel rack.'),
+      find.text('Start a color tin, a black tin, or a slide tin.'),
       findsOneWidget,
     );
 
@@ -38,22 +38,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nothing starred'), findsOneWidget);
 
-    await tester.tap(find.text('RIDE'));
+    await tester.tap(find.text('BATH'));
     await tester.pumpAndSettle();
-    expect(find.text('The ride is clear'), findsOneWidget);
+    expect(find.text('The bath is clear'), findsOneWidget);
 
-    await tester.tap(find.text('SHED'));
+    await tester.tap(find.text('DARK'));
     await tester.pumpAndSettle();
-    expect(find.text('Day shop'), findsOneWidget);
-    expect(find.text('Night shed'), findsOneWidget);
+    expect(find.text('Day paper'), findsOneWidget);
+    expect(find.text('Night lamp'), findsOneWidget);
     expect(find.text('Match the phone'), findsOneWidget);
-    expect(find.text('Export shop'), findsOneWidget);
-    expect(find.text('Restore shop'), findsOneWidget);
+    expect(find.text('Export rolls'), findsOneWidget);
+    expect(find.text('Restore rolls'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('Version 1.0.0  ·  Offline shop log'),
+      find.text('Version 1.0.0  ·  Offline darkroom log'),
       120,
     );
-    expect(find.text('Version 1.0.0  ·  Offline shop log'), findsOneWidget);
+    expect(find.text('Version 1.0.0  ·  Offline darkroom log'), findsOneWidget);
     expect(find.text('No account. No tracking. Local only.'), findsOneWidget);
   });
 
@@ -68,21 +68,21 @@ void main() {
     await tester.tap(find.text('SKIP'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('+ new rack'));
+    await tester.tap(find.text('+ new tin'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Steel');
-    await tester.tap(find.text('save this rack >'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Steel'), findsWidgets);
-
-    await tester.tap(find.text('log a part >'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'KMC chain');
-    await tester.tap(find.text('save this part >'));
+    await tester.enterText(find.byType(TextField).first, 'Portra');
+    await tester.tap(find.text('save this tin >'));
     await tester.pumpAndSettle();
 
-    expect(find.text('KMC chain'), findsOneWidget);
-    expect(find.text('No parts on the rack yet.'), findsNothing);
+    expect(find.text('Portra'), findsWidgets);
+
+    await tester.tap(find.text('log a roll >'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Portra 400');
+    await tester.tap(find.text('save this roll >'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Portra 400'), findsOneWidget);
+    expect(find.text('No rolls in the tin yet.'), findsNothing);
   });
 }

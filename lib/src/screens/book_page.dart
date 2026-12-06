@@ -39,7 +39,7 @@ class _BookEditorState extends ConsumerState<BookEditor> {
   void _save() {
     final title = _title.text.trim();
     if (title.isEmpty) {
-      setState(() => _error = 'Name the rack.');
+      setState(() => _error = 'Name the tin.');
       return;
     }
     final existing = widget.book;
@@ -76,19 +76,19 @@ class _BookEditorState extends ConsumerState<BookEditor> {
                 icon: Icon(Icons.arrow_back, color: type.ink),
               ),
             ),
-            Text(editing ? 'Revise the rack' : 'A new rack', style: type.display(34)),
+            Text(editing ? 'Revise the tin' : 'A new tin', style: type.display(34)),
             const SizedBox(height: 8),
             Text(
               editing
-                  ? 'The parts stay on this rack.'
-                  : 'Chain, brake, or wheel.',
+                  ? 'The rolls stay in this tin.'
+                  : 'Color, black, or slide.',
               style: type.body(16, color: type.muted),
             ),
             const SectionLabel('TITLE'),
-            HallField(controller: _title, hint: 'Name the rack'),
+            HallField(controller: _title, hint: 'Name the tin'),
             if (_error != null)
               Text(_error!, style: type.body(14, color: type.wine)),
-            const SectionLabel('WHICH RACK'),
+            const SectionLabel('WHICH TIN'),
             for (final kind in BookKind.values)
               ChoiceRow(
                 label: kind.label,
@@ -98,12 +98,12 @@ class _BookEditorState extends ConsumerState<BookEditor> {
             const SectionLabel('A NOTE'),
             HallField(
               controller: _note,
-              hint: 'Which bike, which ride',
+              hint: 'Which camera, which bath',
               minLines: 2,
               maxLines: 4,
             ),
             const SizedBox(height: 12),
-            CenterAction(editing ? 'save the rack >' : 'save this rack >', onTap: _save),
+            CenterAction(editing ? 'save the tin >' : 'save this tin >', onTap: _save),
           ],
         ),
       ),
@@ -123,7 +123,7 @@ class BookDetail extends ConsumerWidget {
     final book = data?.bookById(bookId);
     if (data == null || book == null) {
       return StaffScaffold(
-        body: Center(child: Text('This rack has left the shop.', style: type.body(16))),
+        body: Center(child: Text('This tin has left the darkroom.', style: type.body(16))),
       );
     }
     final pieces = data.piecesIn(book.id);
@@ -146,9 +146,9 @@ class BookDetail extends ConsumerWidget {
               const SizedBox(height: 8),
               Text(book.note, style: type.italic(20, color: type.muted)),
             ],
-            const SectionLabel('THE PARTS'),
+            const SectionLabel('THE ROLLS'),
             if (pieces.isEmpty)
-              Text('No parts on this rack.', style: type.body(16))
+              Text('No rolls in this tin.', style: type.body(16))
             else
               for (final piece in pieces)
                 PieceTile(
@@ -162,7 +162,7 @@ class BookDetail extends ConsumerWidget {
                   },
                 ),
             CenterAction(
-              'log a part >',
+              'log a roll >',
               onTap: () {
                 Navigator.push(
                   context,
@@ -171,7 +171,7 @@ class BookDetail extends ConsumerWidget {
               },
             ),
             CenterAction(
-              'revise the rack >',
+              'revise the tin >',
               onTap: () {
                 Navigator.push(
                   context,
@@ -184,8 +184,8 @@ class BookDetail extends ConsumerWidget {
                 onPressed: () async {
                   final ok = await confirmHall(
                     context,
-                    title: 'Remove the rack',
-                    message: '“${book.title}” leaves, and the parts on it leave too.',
+                    title: 'Remove the tin',
+                    message: '“${book.title}” leaves, and the rolls in it leave too.',
                     confirm: 'Remove',
                   );
                   if (!ok || !context.mounted) return;
@@ -193,7 +193,7 @@ class BookDetail extends ConsumerWidget {
                   Navigator.pop(context);
                 },
                 child: Text(
-                  'remove this rack',
+                  'remove this tin',
                   style: type.body(15, color: type.muted),
                 ),
               ),

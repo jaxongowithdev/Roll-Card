@@ -21,13 +21,13 @@ class CueView extends ConsumerWidget {
       children: [
         Padding(
           padding: EdgeInsets.fromLTRB(22, top + 18, 22, 0),
-          child: Text('Ride', style: type.display(34)),
+          child: Text('Bath', style: type.display(34)),
         ),
         Expanded(
           child: cue.isEmpty
               ? const EmptyStand(
-                  title: 'The ride is clear',
-                  message: 'Put a part in the ride so it is ready for the shop.',
+                  title: 'The bath is clear',
+                  message: 'Put a roll in the bath so it is ready for the tank.',
                 )
               : ReorderableListView.builder(
                   padding: const EdgeInsets.fromLTRB(22, 12, 8, 24),
@@ -40,7 +40,7 @@ class CueView extends ConsumerWidget {
                   },
                   header: Padding(
                     padding: const EdgeInsets.only(bottom: 8, right: 14),
-                    child: Text('before the ride', style: type.italic(26)),
+                    child: Text('before the bath', style: type.italic(26)),
                   ),
                   itemBuilder: (context, index) {
                     final piece = cue[index];

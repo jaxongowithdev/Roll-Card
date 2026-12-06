@@ -21,22 +21,22 @@ class FoyerView extends ConsumerWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(22, top + 18, 22, 36),
       children: [
-        Text('Shed', style: type.display(34)),
+        Text('Dark', style: type.display(34)),
         const SizedBox(height: 22),
-        Text('Spoke Card', style: type.italic(34)),
+        Text('Roll Card', style: type.italic(34)),
         const SizedBox(height: 10),
         Text(
-          'A private shop log. Nothing leaves this phone.',
+          'A private darkroom log. Nothing leaves this phone.',
           style: type.body(16),
         ),
         const SectionLabel('LIGHT'),
         ChoiceRow(
-          label: 'Day shop',
+          label: 'Day paper',
           selected: light == 'ivory',
           onTap: () => ref.read(hallProvider.notifier).setLight('ivory'),
         ),
         ChoiceRow(
-          label: 'Night shed',
+          label: 'Night lamp',
           selected: light == 'concert',
           onTap: () => ref.read(hallProvider.notifier).setLight('concert'),
         ),
@@ -45,19 +45,19 @@ class FoyerView extends ConsumerWidget {
           selected: light == 'phone',
           onTap: () => ref.read(hallProvider.notifier).setLight('phone'),
         ),
-        const SectionLabel('BENCH'),
+        const SectionLabel('TANK'),
         _CatalogRow(
-          label: 'Export shop',
+          label: 'Export rolls',
           trailing: 'JSON >',
           onTap: () => _export(context, ref),
         ),
         _CatalogRow(
-          label: 'Restore shop',
+          label: 'Restore rolls',
           trailing: '< FILE',
           onTap: () => _restore(context, ref),
         ),
         const SectionLabel('ABOUT'),
-        Text('Version 1.0.0  ·  Offline shop log', style: type.body(16)),
+        Text('Version 1.0.0  ·  Offline darkroom log', style: type.body(16)),
         const SizedBox(height: 6),
         Text('No account. No tracking. Local only.', style: type.body(16)),
       ],
@@ -70,7 +70,7 @@ class FoyerView extends ConsumerWidget {
       await shareHallJson(json);
     } catch (_) {
       if (!context.mounted) return;
-      _note(context, 'Could not export the shop.');
+      _note(context, 'Could not export the darkroom.');
     }
   }
 
@@ -85,19 +85,19 @@ class FoyerView extends ConsumerWidget {
       if (bytes == null || !context.mounted) return;
       final ok = await confirmHall(
         context,
-        title: 'Restore shop',
-        message: 'This replaces every rack and part on this phone.',
+        title: 'Restore rolls',
+        message: 'This replaces every tin and roll on this phone.',
         confirm: 'Restore',
       );
       if (!ok || !context.mounted) return;
       ref.read(hallProvider.notifier).restoreCatalog(utf8.decode(bytes));
-      _note(context, 'The shop is restored.');
+      _note(context, 'The darkroom is restored.');
     } on FormatException {
       if (!context.mounted) return;
-      _note(context, 'That file is not a Spoke Card log.');
+      _note(context, 'That file is not a Roll Card log.');
     } catch (_) {
       if (!context.mounted) return;
-      _note(context, 'Could not restore the shop.');
+      _note(context, 'Could not restore the darkroom.');
     }
   }
 

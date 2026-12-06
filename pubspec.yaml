@@ -1,5 +1,5 @@
 name: user_screen
-description: "Spoke Card — a private shop log for bike parts and racks."
+description: "Roll Card — a private darkroom log for film rolls and tins."
 version: 1.0.0+1
 
 environment:

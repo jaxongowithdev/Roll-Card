@@ -26,7 +26,7 @@ class HallView extends ConsumerWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text('Spoke Card', style: type.display(34))),
+            Expanded(child: Text('Roll Card', style: type.display(34))),
             IconButton(
               visualDensity: VisualDensity.compact,
               onPressed: () => ref.read(hallTabProvider.notifier).state = 2,
@@ -45,13 +45,13 @@ class HallView extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 16),
-        Text('this week’s ride', style: type.italic(28)),
+        Text('this week’s bath', style: type.italic(28)),
         const SizedBox(height: 8),
         if (programme.isEmpty)
           Text(
             data.books.isEmpty
-                ? 'The rack is clear. Add a bin before the next ride.'
-                : 'Nothing is queued this ride.',
+                ? 'The tin is clear. Add a can before the next bath.'
+                : 'Nothing is queued this bath.',
             style: type.body(16),
           )
         else
@@ -61,12 +61,12 @@ class HallView extends ConsumerWidget {
               caption: pieceCaption(piece, data.bookById(piece.bookId)),
               onTap: () => _openPiece(context, piece),
             ),
-        const SectionLabel('THE RACKS'),
+        const SectionLabel('THE TINS'),
         if (data.books.isEmpty) ...[
-          Text('No parts on the rack yet.', style: type.body(16)),
+          Text('No rolls in the tin yet.', style: type.body(16)),
           const SizedBox(height: 4),
           Text(
-            'Chain. Brake. Wheel.',
+            'Color. Black. Slide.',
             style: type.body(16),
           ),
         ] else
@@ -76,12 +76,12 @@ class HallView extends ConsumerWidget {
               count: data.piecesIn(book.id).length,
               onTap: () => _openBook(context, book.id),
             ),
-        ScriptLink('+ new rack', onTap: () => _newBook(context)),
-        CenterAction('log a part >', onTap: () => _filePiece(context)),
-        const SectionLabel('IN THE SHOP'),
+        ScriptLink('+ new tin', onTap: () => _newBook(context)),
+        CenterAction('log a roll >', onTap: () => _filePiece(context)),
+        const SectionLabel('IN THE TANK'),
         if (tempo.isEmpty)
           Text(
-            'Mark a part Worn when the tread is gone — replace it before Saturday.',
+            'Mark a roll Developed when the tank is done — sleeve it before Saturday.',
             style: type.italic(18),
           )
         else
@@ -135,7 +135,7 @@ class _BookLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final type = HallType.of(context);
-    final pieces = count == 1 ? '1 part' : '$count parts';
+    final pieces = count == 1 ? '1 roll' : '$count rolls';
     return InkWell(
       onTap: onTap,
       child: Padding(

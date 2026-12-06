@@ -67,7 +67,7 @@ void main() {
       await frame();
     }
 
-    await tester.tap(find.text('Open the shop'));
+    await tester.tap(find.text('Load a roll'));
     await tester.pumpAndSettle();
 
     final notes = ProviderScope.containerOf(
@@ -75,22 +75,22 @@ void main() {
     ).read(hallProvider.notifier);
     notes.addBook(const PracticeBook(
       id: '1',
-      title: 'Chain rack',
+      title: 'Color tin',
       kind: BookKind.studio,
-      note: 'Steel',
+      note: 'Portra',
     ));
     notes.addBook(const PracticeBook(
       id: '2',
-      title: 'Brake rack',
+      title: 'Black tin',
       kind: BookKind.recital,
       note: 'Saturday',
     ));
     notes.addPiece(const ScorePiece(
       id: 'a',
       bookId: '1',
-      title: 'KMC chain',
-      composer: '11-speed',
-      movement: '116 links',
+      title: 'Portra 400',
+      composer: 'Kodak',
+      movement: '36 exp',
       onProgramme: true,
       starred: true,
       inCue: true,
@@ -98,9 +98,9 @@ void main() {
     notes.addPiece(const ScorePiece(
       id: 'b',
       bookId: '2',
-      title: 'Front pad',
-      composer: 'Organic',
-      movement: '2 pcs',
+      title: 'HP5 Plus',
+      composer: 'Ilford',
+      movement: '120',
       onProgramme: true,
       inCue: true,
       mark: PartMark.torn,
@@ -108,9 +108,9 @@ void main() {
     notes.addPiece(const ScorePiece(
       id: 'c',
       bookId: '2',
-      title: 'Rear pad',
-      composer: 'Sintered',
-      movement: '2 pcs',
+      title: 'Tri-X',
+      composer: 'Kodak',
+      movement: '36 exp',
       starred: true,
       mark: PartMark.restock,
     ));
@@ -119,17 +119,17 @@ void main() {
     for (var i = 0; i < 8; i++) {
       await frame();
     }
-    await tester.tap(find.text('RACK'));
+    await tester.tap(find.text('TIN'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 6; i++) {
       await frame();
     }
-    await tester.tap(find.text('RIDE'));
+    await tester.tap(find.text('BATH'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 6; i++) {
       await frame();
     }
-    await tester.tap(find.text('SHED'));
+    await tester.tap(find.text('DARK'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 8; i++) {
       await frame();

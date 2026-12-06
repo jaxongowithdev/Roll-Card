@@ -1,5 +1,5 @@
 name: DoseTrack_example
-description: "Spoke Card — a private offline shop log."
+description: "Roll Card — a private offline darkroom log."
 publish_to: 'none'
 version: 1.0.0+1
 environment:

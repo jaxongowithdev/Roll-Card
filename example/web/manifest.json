@@ -1,11 +1,11 @@
 {
-    "name": "Spoke Card",
-    "short_name": "Spoke Card",
+    "name": "Roll Card",
+    "short_name": "Roll Card",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#EEF1F4",
-    "theme_color": "#171A1E",
-    "description": "A private offline shop log.",
+    "background_color": "#F4E8E4",
+    "theme_color": "#2A1216",
+    "description": "A private offline darkroom log.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
